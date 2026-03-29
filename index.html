@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPC Solar — Partner Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #F47A20;
+      --orange-dark: #d96a10;
+      --navy: #0D1B2A;
+      --navy-light: #1a2e42;
+      --gray: #f5f7fa;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--navy);
+      padding: 0 40px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--orange);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .nav-logo-text {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .nav-logo-text span { color: var(--orange); }
+    .nav-badge {
+      background: rgba(244,122,32,0.15);
+      border: 1px solid rgba(244,122,32,0.3);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* HERO / BANNER */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1e3a5f 100%);
+      padding: 80px 40px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(244,122,32,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(244,122,32,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244,122,32,0.15);
+      border: 1px solid rgba(244,122,32,0.35);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero-sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 18px;
+      max-width: 620px;
+      margin: 0 auto 40px;
+      font-weight: 400;
+    }
+
+    /* ALERT BANNER */
+    .alert-banner {
+      background: rgba(244,122,32,0.12);
+      border: 1px solid rgba(244,122,32,0.4);
+      border-radius: 16px;
+      padding: 28px 36px;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+    .alert-banner-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .alert-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--orange);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .alert-banner-header h2 {
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .alert-banner p {
+      color: rgba(255,255,255,0.82);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .alert-banner p + p { margin-top: 10px; }
+    .alert-highlight {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    /* HOW IT WORKS */
+    .section {
+      padding: 80px 40px;
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      color: var(--navy);
+    }
+    .section-intro {
+      color: var(--text-muted);
+      font-size: 17px;
+      max-width: 600px;
+      margin-bottom: 56px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    .step-card {
+      background: var(--gray);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      border: 1px solid #e8edf2;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .step-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+    }
+    .step-number {
+      width: 44px;
+      height: 44px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* WHY SECTION */
+    .why-section {
+      background: var(--navy);
+      padding: 80px 40px;
+    }
+    .why-section .section-label { color: var(--orange); }
+    .why-section h2 { color: var(--white); }
+    .why-section .section-intro { color: rgba(255,255,255,0.65); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: background 0.2s;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.08); }
+    .why-card-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .why-card h3 {
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .why-card p {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      max-width: 680px;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 20px;
+      padding-bottom: 36px;
+      position: relative;
+    }
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      width: 2px;
+      height: calc(100% - 16px);
+      background: #e2e8f0;
+    }
+    .timeline-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .timeline-dot.pending {
+      background: #e2e8f0;
+      color: var(--text-muted);
+    }
+    .timeline-content h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      margin-top: 8px;
+    }
+    .timeline-content p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .timeline-tag {
+      display: inline-block;
+      background: #e8f4e8;
+      color: #2d7a2d;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+    .timeline-tag.soon {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      padding: 40px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    footer p {
+      color: rgba(255,255,255,0.4);
+      font-size: 13px;
+    }
+    footer a {
+      color: var(--orange);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .hero { padding: 56px 20px 64px; }
+      .alert-banner { padding: 20px; }
+      .section { padding: 56px 20px; }
+      .why-section { padding: 56px 20px; }
+      footer { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-icon">☀️</div>
+      <div class="nav-logo-text">EPC <span>Solar</span></div>
+    </a>
+    <div class="nav-badge">Partner Portal</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      📬 Important — Action Required
+    </div>
+    <h1>Your <span>Official EPC Email</span><br>Is Ready</h1>
+    <p class="hero-sub">
+      You're receiving a verification email from Cloudflare because EPC Solar has issued you a professional email alias. Here's everything you need to know.
+    </p>
+
+    <div class="alert-banner">
+      <div class="alert-banner-header">
+        <div class="alert-icon">📧</div>
+        <h2>Why did I get a verification email?</h2>
+      </div>
+      <p>
+        EPC Solar has set up a professional email alias for you at
+        <span class="alert-highlight">yourname@myepcsolar.com</span>.
+        This alias forwards directly to your personal inbox — you don't need a new account or password.
+      </p>
+      <p>
+        Cloudflare (our email provider) sent you a verification link to confirm your personal email can receive forwarded mail.
+        <span class="alert-highlight">Please click that link to activate your alias.</span>
+        It only takes 10 seconds, and nothing will change in how you check email.
+      </p>
+      <p>
+        Over the next week or so, we'll be migrating all finance portal logins — LightReach, Aurora, and others — to use your new
+        <span class="alert-highlight">@myepcsolar.com</span> address.
+        Login credentials and reset emails will flow directly to you, keeping your EPC business identity clean and professional.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-label">How It Works</div>
+      <h2>Simple forwarding. Zero extra work.</h2>
+      <p class="section-intro">Your alias isn't a new inbox — it's a smart redirect. Here's the whole picture.</p>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>You get an alias</h3>
+          <p>EPC assigns you a professional address like <strong>john.smith@myepcsolar.com</strong>. It's yours — tied to your name and your EPC identity.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Emails forward to you</h3>
+          <p>Any email sent to your alias lands directly in your personal inbox. No new app, no new password, no separate account to manage.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Use it for portals</h3>
+          <p>Finance platforms, LightReach, Aurora, and other tools will be registered under your alias. All login emails, approvals, and notifications come straight to you.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>You stay in control</h3>
+          <p>EPC never sees your emails. The alias is a pipe directly to you — private, professional, and built to keep your business credentials organized.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why-section">
+    <div class="section-inner">
+      <div class="section-label">Why This Matters</div>
+      <h2>Built for serious reps.</h2>
+      <p class="section-intro">A professional email identity is the foundation of a legitimate business presence.</p>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-card-icon">🏆</div>
+          <h3>Professional credibility</h3>
+          <p>Walk into every homeowner meeting with a real business email. No more sending LightReach docs from a Gmail.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">🔒</div>
+          <h3>Your credentials, your inbox</h3>
+          <p>Finance portal logins belong to you. No shared accounts, no bottlenecks — you get the reset emails, you stay unblocked.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">⚡</div>
+          <h3>Zero friction setup</h3>
+          <p>One click to verify. That's it. Your alias is already configured and ready to forward the moment you confirm.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">🌱</div>
+          <h3>More coming soon</h3>
+          <p>This is just the beginning. Your EPC email will unlock access to tools and systems we're building specifically for partner reps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-label">What's Next</div>
+      <h2>Your onboarding roadmap.</h2>
+      <p class="section-intro">Here's what's happening and what's coming over the next few weeks.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">✅</div>
+          <div class="timeline-content">
+            <span class="timeline-tag">Complete</span>
+            <h3>Email alias created</h3>
+            <p>Your <strong>@myepcsolar.com</strong> alias has been provisioned and configured in our system.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">📬</div>
+          <div class="timeline-content">
+            <span class="timeline-tag">Action Required</span>
+            <h3>Verify your email</h3>
+            <p>Click the Cloudflare verification link sent to your personal inbox to activate forwarding.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot pending">🔜</div>
+          <div class="timeline-content">
+            <span class="timeline-tag soon">Coming Soon</span>
+            <h3>Finance portal migration</h3>
+            <p>Over the next week, EPC will update your LightReach, Aurora, and other portal logins to use your new alias. You'll receive your credentials directly.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot pending">🚀</div>
+          <div class="timeline-content">
+            <span class="timeline-tag soon">Coming Soon</span>
+            <h3>Partner portal launch</h3>
+            <p>A full rep-facing dashboard is in development. Track your projects, access resources, and manage your business — all in one place.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 EPC Solar & Electric · <a href="https://www.epcsolar.com" target="_blank">epcsolar.com</a> · Partner Portal</p>
+    <p style="margin-top:8px;">Questions? Contact <a href="mailto:justin@epcsolar.com">justin@epcsolar.com</a></p>
+  </footer>
+
+</body>
+</html>
